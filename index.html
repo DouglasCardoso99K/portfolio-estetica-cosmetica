@@ -7,179 +7,208 @@
 <meta name="description" content="Portfólio de Joyce Paiva, graduanda em Estética e Cosmética em Nova Iguaçu, RJ. Foco em cuidados faciais e saúde da pele.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Allura&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#EFE3DE}
-main{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
-section{width:794px;box-shadow:0 2px 18px rgba(59,36,32,.12)}
-@media print{body{background:#fff}main{padding:0;gap:0}section{box-shadow:none;page-break-after:always}@page{size:A4;margin:0}}
+:root{--bg:#FBF1EE;--card:#F6EBE6;--tag:#F1E2DC;--ink:#3B2420;--acc:#9A5650;--mut:#6B5A5E;--line:#E6D3CC;--rose:#F0D8D0;--w:1080px}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Jost',sans-serif;font-size:17px;line-height:1.6}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:8px}
+h2{font-size:clamp(30px,5vw,44px);line-height:1.15;font-weight:600;margin-bottom:32px}
+h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:500;margin-bottom:6px}
+.mut{color:var(--mut);font-size:14px}
+header{position:sticky;top:0;z-index:10;background:rgba(251,241,238,.96);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{font-family:'Allura',cursive;font-size:30px;text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:12px 14px;text-decoration:none;font-size:15px}
+nav a:hover{color:var(--acc)}
+.menu{display:none;min-height:44px;min-width:44px;background:none;border:1px solid var(--line);border-radius:10px;font:inherit;color:inherit;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(44px,8vw,84px);line-height:1;font-weight:600}
+.hero h1 i{font-weight:500}
+.sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,3vw,28px);color:var(--acc);margin:14px 0 10px}
+.script{font-family:'Allura',cursive;font-size:32px;color:var(--mut)}
+.meta{margin-top:22px;padding-top:16px;border-top:1px solid #C9A9A0;display:flex;flex-wrap:wrap;gap:6px 24px;color:var(--mut);font-size:15px}
+.foto{background:var(--rose);color:#7A4A44;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:12px;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.arco{width:100%;max-width:420px;aspect-ratio:3/4;border-radius:999px 999px 0 0;justify-self:center}
+.sobre{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start}
+.sobre .foto{aspect-ratio:4/5;border-radius:999px 999px 12px 12px}
+.sobre p+p{margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 32px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts .serif{font-size:20px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tag{padding:8px 16px;border-radius:999px;background:var(--tag);font-size:14px}
+.bloco{margin-top:32px}
+.quote{margin-top:40px;padding:32px 36px;border-radius:16px;background:var(--ink);color:var(--bg);font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(20px,3vw,26px);line-height:1.4}
+.tl{display:flex;flex-direction:column;gap:24px}
+.tl>div{display:grid;grid-template-columns:130px 1fr;gap:24px}
+.tl .ano{color:var(--acc);font-weight:500;font-size:15px;padding-top:6px}
+.tl .cx{border-left:2px solid #D9BFB7;padding-left:24px}
+.tl h3{font-size:24px}
+ul.lista{list-style:none;margin:0;padding:0}
+ul.lista li{display:grid;grid-template-columns:1fr 1fr 80px 60px;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+ul.lista span{color:var(--mut)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:20px}
+.card h3{font-size:21px;line-height:1.25;margin-bottom:4px}
+.nivel{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--mut)}
+.nivel i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.nivel i.on{background:var(--acc)}
+.nivel span{margin-left:6px}
+.antes-depois{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.antes-depois .foto{aspect-ratio:1/1;border-radius:12px}
+.detalhes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px 36px;margin-top:32px}
+.aviso{margin-top:32px;padding:16px 20px;border-radius:12px;background:var(--card);font-size:14px;color:var(--mut)}
+.aviso b{color:var(--ink);font-weight:500}
+.projeto{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+.projeto .foto{aspect-ratio:1/1;border-radius:12px}
+.specs{display:flex;flex-direction:column;gap:14px}
+.specs>div{padding-bottom:12px;border-bottom:1px solid var(--line)}
+blockquote{margin:40px 0 0;padding-left:20px;border-left:2px solid #C9A9A0;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.4}
+blockquote cite{display:block;margin-top:8px;font-family:'Jost',sans-serif;font-style:normal;font-size:14px;color:var(--mut)}
+.contato{background:var(--ink);color:var(--bg);border-radius:20px;padding:48px 40px;margin:0 0 72px}
+.contato h2{margin-bottom:28px}
+.contato h4{color:#E8C9C0}
+.cgrade{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.cgrade a{display:inline-block;padding:8px 0;min-height:44px}
+footer{padding:0 0 40px;text-align:center;color:var(--mut);font-size:14px}
+@media (max-width:820px){
+ .menu{display:block}
+ nav{position:absolute;left:0;right:0;top:64px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+ nav.aberto{display:block}
+ nav ul{flex-direction:column;padding:8px 24px 16px;gap:0}
+ nav a{padding:14px 0;font-size:17px}
+ .hero{grid-template-columns:1fr;gap:32px;padding-top:32px}
+ .arco{max-width:320px}
+ .sobre,.projeto{grid-template-columns:1fr}
+ .sobre .foto{max-width:260px}
+ .projeto .foto{max-width:320px}
+ .tl>div{grid-template-columns:1fr;gap:6px}
+ .tl .cx{padding-left:16px}
+ ul.lista li{grid-template-columns:1fr auto auto;font-size:15px}
+ ul.lista li b{grid-column:1/-1}
+ .duas{grid-template-columns:1fr}
+ section{padding:52px 0}
+ .contato{padding:36px 24px}
+}
+@media (max-width:480px){
+ body{font-size:16px}
+ .antes-depois{grid-template-columns:1fr}
+ .quote{padding:24px}
+}
+@media print{header,.menu{display:none}section{break-inside:avoid;padding:32px 0}body{background:#fff}}
 </style>
 </head>
 <body>
-<main>
-<section id="main">
-<div class="pagina" style="position: relative; width: 794px; height: 1123px; box-sizing: border-box; padding: 56px; background: #FBF1EE; font-family: 'Jost', sans-serif; color: #3B2420; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
-  <div style="position: absolute; left: 56px; top: 120px; width: 150px; height: 110px; background: repeating-linear-gradient(to bottom, #E9D3CD 0, #E9D3CD 1px, transparent 1px, transparent 6px)"></div>
-  <div style="position: absolute; left: 230px; top: 120px; width: 1px; height: 330px; background: #D9BFB7"></div>
-  <div style="position: absolute; left: 56px; top: 560px; width: 150px; height: 150px; background: repeating-linear-gradient(to bottom, #E9D3CD 0, #E9D3CD 1px, transparent 1px, transparent 6px)"></div>
-  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #9A5650; font-weight: 500; position: relative">
-    <span>Portfólio profissional</span>
-    <span>2026</span>
-  </div>
-  <div style="position: relative; align-self: flex-end; width: 440px; height: 560px">
-    <div data-picture-slot style="position: relative; width: 440px; height: 560px; box-sizing: border-box; border-radius: 220px 220px 0 0; background: #F0D8D0; color: #7A4A44; display: flex; align-items: center; justify-content: center; font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Foto de jaleco</div>
-  </div>
-  <div style="position: relative; display: flex; flex-direction: column; gap: 12px">
-    <h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 72px; line-height: 1; color: #3B2420">Joyce <i style="font-weight: 500">Paiva</i></h1>
-    <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; color: #9A5650">graduanda em Estética e Cosmética</div>
-    <div style="font-family: 'Allura', cursive; font-size: 30px; color: #6B5A5E">vamos descomplicar a sua rotina?</div>
-    <div style="height: 1px; background: #C9A9A0; margin: 6px 0 2px"></div>
-    <div style="display: flex; justify-content: space-between; font-size: 14px; color: #6B5A5E; letter-spacing: 0.04em">
-      <span>Nova Iguaçu | RJ · cuidados faciais e saúde da pele</span>
-      <span>@joyce.paivah</span>
-    </div>
-  </div>
+<header>
+<div class="wrap bar">
+<a class="logo" href="#topo">Joyce Paiva</a>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">Menu</button>
+<nav id="nav" aria-label="Seções">
+<ul>
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#formacao">Formação</a></li>
+<li><a href="#procedimentos">Procedimentos</a></li>
+<li><a href="#caso">Caso</a></li>
+<li><a href="#projeto">Projeto</a></li>
+<li><a href="#contato">Contato</a></li>
+</ul>
+</nav>
 </div>
-</section>
-<section id="sobre">
-<div class="pagina" style="position: relative; width: 794px; height: 1123px; box-sizing: border-box; padding: 56px; background: #FBF1EE; font-family: 'Jost', sans-serif; color: #3B2420; display: flex; flex-direction: column; gap: 30px; overflow: hidden">
-  <div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #9A5650; font-weight: 500">
-    <span>Joyce Paiva</span>
-    <span>Portfólio · 02</span>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B5A5E">Quem sou eu</div><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 44px; line-height: 1.05">Sobre mim</h1></div>
-  <div style="display: flex; gap: 36px; align-items: flex-start">
-    <div data-picture-slot style="width: 250px; height: 320px; flex-shrink: 0; box-sizing: border-box; border-radius: 125px 125px 12px 12px; background: #EBD3CB; color: #6B4350; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Foto</div>
-    <div style="display: flex; flex-direction: column; gap: 14px; font-size: 16px; line-height: 1.6; color: #3B2420; min-width: 0">
-      <p style="margin: 0">Prazer, eu sou a Joyce Paiva, graduanda em Estética e Cosmética em Nova Iguaçu, RJ. Meu foco é o cuidado facial e a saúde da pele.</p>
-      <p style="margin: 0">Aqui, o meu trabalho é descomplicar a estética: ajudar você a cuidar da pele com ciência e sem exageros, respeitando a sua individualidade.</p>
-      <p style="margin: 0">[Conte em que fase da formação está e o que busca agora: estágio, primeira vaga, parcerias com clínicas ou marcas.]</p>
-    </div>
-  </div>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 36px; border-top: 1px solid #D9BFB7; padding-top: 24px">
-    <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Instituição</div><div style="font-family: 'Playfair Display', serif; font-size: 19px">[Nome da faculdade]</div></div>
-    <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Curso</div><div style="font-family: 'Playfair Display', serif; font-size: 19px">Estética e Cosmética</div></div>
-    <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Semestre atual</div><div style="font-family: 'Playfair Display', serif; font-size: 19px">[0º semestre]</div></div>
-    <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Previsão de formatura</div><div style="font-family: 'Playfair Display', serif; font-size: 19px">[mês/ano]</div></div>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 14px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Áreas de interesse</div><div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Cuidados faciais</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Saúde da pele</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Cosmetologia e formulação</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Dermocosmética</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Ativos e ingredientes</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Rotina de skincare</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Educação em autocuidado</span></div></div>
-  <div style="margin-top: auto; padding: 32px 36px; border-radius: 16px; background: #3B2420; color: #FBF1EE">
-    <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; line-height: 1.4">“Você não precisa de uma bancada cheia de produtos caros para ter uma pele bonita. Precisa da estratégia certa.”</div>
-  </div>
+</header>
+<main id="topo">
+<div class="wrap">
+<div class="hero">
+<div>
+<p class="eyebrow">Portfólio profissional · 2026</p>
+<h1>Joyce <i>Paiva</i></h1>
+<p class="sub">graduanda em Estética e Cosmética</p>
+<p class="script">vamos descomplicar a sua rotina?</p>
+<div class="meta"><span>Nova Iguaçu | RJ</span><span>Cuidados faciais e saúde da pele</span><a href="https://www.instagram.com/joyce.paivah">@joyce.paivah</a></div>
 </div>
-</section>
-<section id="formacao">
-<div class="pagina" style="position: relative; width: 794px; height: 1123px; box-sizing: border-box; padding: 56px; background: #FBF1EE; font-family: 'Jost', sans-serif; color: #3B2420; display: flex; flex-direction: column; gap: 30px; overflow: hidden">
-  <div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #9A5650; font-weight: 500">
-    <span>Joyce Paiva</span>
-    <span>Portfólio · 03</span>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B5A5E">Trajetória acadêmica</div><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 44px; line-height: 1.05">Formação &amp; cursos</h1></div>
-  <div style="display: flex; flex-direction: column; gap: 22px">
-    <div style="display: flex; gap: 24px"><div style="width: 110px; flex-shrink: 0; font-size: 14px; color: #9A5650; font-weight: 500; padding-top: 6px">[ANO – ANO]</div><div style="flex: 1; min-width: 0; border-left: 2px solid #D9BFB7; padding-left: 24px; display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600">Graduação em Estética e Cosmética</div><div style="font-size: 14px; color: #6B5A5E">[Instituição de ensino] · [cidade/UF]</div><div style="font-size: 15px; line-height: 1.55; margin-top: 4px">[Um parágrafo curto: foco do curso, estágio obrigatório, projeto integrador.]</div></div></div>
-    <div style="display: flex; gap: 24px"><div style="width: 110px; flex-shrink: 0; font-size: 14px; color: #9A5650; font-weight: 500; padding-top: 6px">[ANO – ANO]</div><div style="flex: 1; min-width: 0; border-left: 2px solid #D9BFB7; padding-left: 24px; display: flex; flex-direction: column; gap: 4px"><div style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 600">[Ensino médio ou curso técnico]</div><div style="font-size: 14px; color: #6B5A5E">[Instituição] · [cidade/UF]</div><div style="font-size: 15px; line-height: 1.55; margin-top: 4px">[Se houver curso técnico em estética ou saúde, destaque aqui.]</div></div></div>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 12px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Disciplinas de destaque</div><div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Anatomia e fisiologia da pele</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Cosmetologia</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Dermatologia aplicada</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Eletroterapia</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Skincare e ativos</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Biossegurança</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Química dos cosméticos</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">[Outra]</span></div></div>
-  <div style="display: flex; flex-direction: column; gap: 4px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Cursos complementares</div>
-    <div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E6D3CC; font-size: 15px"><span style="flex: 1; min-width: 0; font-weight: 500">[Nome do curso]</span><span style="width: 170px; color: #6B5A5E">[Instituição]</span><span style="width: 60px; color: #6B5A5E">[00 h]</span><span style="width: 50px; color: #6B5A5E; text-align: right">[ANO]</span></div>
-    <div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E6D3CC; font-size: 15px"><span style="flex: 1; min-width: 0; font-weight: 500">[Nome do curso]</span><span style="width: 170px; color: #6B5A5E">[Instituição]</span><span style="width: 60px; color: #6B5A5E">[00 h]</span><span style="width: 50px; color: #6B5A5E; text-align: right">[ANO]</span></div>
-    <div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E6D3CC; font-size: 15px"><span style="flex: 1; min-width: 0; font-weight: 500">[Nome do curso]</span><span style="width: 170px; color: #6B5A5E">[Instituição]</span><span style="width: 60px; color: #6B5A5E">[00 h]</span><span style="width: 50px; color: #6B5A5E; text-align: right">[ANO]</span></div>
-    <div style="display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid #E6D3CC; font-size: 15px"><span style="flex: 1; min-width: 0; font-weight: 500">[Nome do curso]</span><span style="width: 170px; color: #6B5A5E">[Instituição]</span><span style="width: 60px; color: #6B5A5E">[00 h]</span><span style="width: 50px; color: #6B5A5E; text-align: right">[ANO]</span></div>
-  </div>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px">
-    <div style="display: flex; flex-direction: column; gap: 8px">
-      <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Eventos e congressos</div>
-      <div style="font-size: 15px; line-height: 1.6">[Nome do evento] · [ANO]<br>[Nome do evento] · [ANO]</div>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 8px">
-      <div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Idiomas</div>
-      <div style="font-size: 15px; line-height: 1.6">Português · nativo<br>[Idioma] · [nível]</div>
-    </div>
-  </div>
+<div class="foto arco">Foto de jaleco</div>
 </div>
-</section>
-<section id="procedimentos">
-<div class="pagina" style="position: relative; width: 794px; height: 1123px; box-sizing: border-box; padding: 56px; background: #FBF1EE; font-family: 'Jost', sans-serif; color: #3B2420; display: flex; flex-direction: column; gap: 30px; overflow: hidden">
-  <div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #9A5650; font-weight: 500">
-    <span>Joyce Paiva</span>
-    <span>Portfólio · 04</span>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B5A5E">O que já pratiquei</div><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 44px; line-height: 1.05">Procedimentos &amp; habilidades</h1></div>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Limpeza de pele</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Avançado</span></div></div>
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Peeling superficial</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #E6D3CC"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Intermediário</span></div></div>
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Hidratação e máscaras faciais</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Avançado</span></div></div>
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Montagem de rotina skincare</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #E6D3CC"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Intermediário</span></div></div>
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Design de sobrancelhas</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Avançado</span></div></div>
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Orientação de ativos e FPS</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Avançado</span></div></div>
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Eletroterapia facial</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #E6D3CC"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #E6D3CC"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Básico</span></div></div>
-    <div style="padding: 18px 20px; border-radius: 12px; background: #F6EBE6; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600">Avaliação e anamnese facial</div><div style="font-size: 13px; color: #6B5A5E">[00] atendimentos supervisionados</div><div style="display: flex; align-items: center; gap: 6px; margin-top: 4px"><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #9A5650"></span><span style="width: 28px; height: 6px; border-radius: 3px; background: #E6D3CC"></span><span style="font-size: 12px; color: #6B5A5E; margin-left: 6px">Intermediário</span></div></div>
-  </div>
-  <div style="font-size: 13px; color: #6B5A5E; margin-top: -14px">Níveis de exemplo: ajuste conforme a sua prática e escreva só o que você realmente executa.</div>
-  <div style="display: flex; flex-direction: column; gap: 12px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Competências</div><div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Leitura de rótulos e ingredientes</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Biossegurança</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Atendimento ao cliente</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Rotina de skincare sem exageros</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Organização da cabine</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">Comunicação e ética</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">[Outra]</span></div></div>
-  <div style="display: flex; flex-direction: column; gap: 12px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Equipamentos e produtos que conheço</div><div style="display: flex; flex-wrap: wrap; gap: 10px"><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">[Equipamento]</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">[Equipamento]</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">[Linha de produtos]</span><span style="padding: 8px 16px; border-radius: 999px; background: #F1E2DC; font-size: 14px">[Linha de produtos]</span></div></div>
 </div>
-</section>
-<section id="caso">
-<div class="pagina" style="position: relative; width: 794px; height: 1123px; box-sizing: border-box; padding: 56px; background: #FBF1EE; font-family: 'Jost', sans-serif; color: #3B2420; display: flex; flex-direction: column; gap: 30px; overflow: hidden">
-  <div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #9A5650; font-weight: 500">
-    <span>Joyce Paiva</span>
-    <span>Portfólio · 05</span>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B5A5E">Caso 01 · [tipo de tratamento]</div><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 44px; line-height: 1.05">Caso de atendimento</h1></div>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
-    <div style="display: flex; flex-direction: column; gap: 8px">
-      <div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; border-radius: 12px; background: #EBD3CB; color: #6B4350; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Foto antes</div>
-      <div style="font-size: 13px; color: #6B5A5E">Antes · [data]</div>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 8px">
-      <div data-picture-slot style="width: 100%; aspect-ratio: 1 / 1; box-sizing: border-box; border-radius: 12px; background: #F3E1DB; color: #7A4A44; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Foto depois</div>
-      <div style="font-size: 13px; color: #6B5A5E">Depois · [data] · mesma luz e ângulo</div>
-    </div>
-  </div>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px">
-    <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Queixa principal</div><div style="font-size: 15px; line-height: 1.55">[O que a cliente relatou, sem identificá-la.]</div></div>
-    <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Avaliação</div><div style="font-size: 15px; line-height: 1.55">[Tipo de pele, condição observada, contraindicações descartadas.]</div></div>
-    <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Protocolo</div><div style="font-size: 15px; line-height: 1.55">[Etapas, nº de sessões, intervalo entre elas.]</div></div>
-    <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Produtos e equipamentos</div><div style="font-size: 15px; line-height: 1.55">[Linha, ativos principais e aparelhos usados.]</div></div>
-    <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Resultado</div><div style="font-size: 15px; line-height: 1.55">[O que mudou e como foi medido ou observado.]</div></div>
-    <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Orientações de home care</div><div style="font-size: 15px; line-height: 1.55">[Cuidados e produtos indicados para casa.]</div></div>
-  </div>
-  <div style="margin-top: auto; padding: 16px 20px; border-radius: 12px; background: #F6EBE6; font-size: 13px; line-height: 1.5; color: #6B5A5E"><b style="color: #3B2420; font-weight: 500">Antes de publicar:</b> use apenas imagens com termo de consentimento assinado pela cliente, sem rosto identificável quando possível, e sem prometer resultados.</div>
+
+<section id="sobre"><div class="wrap">
+<p class="eyebrow">Quem sou eu</p>
+<h2>Sobre mim</h2>
+<div class="sobre">
+<div class="foto">Foto</div>
+<div>
+<p>Prazer, eu sou a Joyce Paiva, graduanda em Estética e Cosmética em Nova Iguaçu, RJ. Meu foco é o cuidado facial e a saúde da pele.</p>
+<p>Aqui, o meu trabalho é descomplicar a estética: ajudar você a cuidar da pele com ciência e sem exageros, respeitando a sua individualidade.</p>
+<p>[Conte em que fase da formação está e o que busca agora: estágio, primeira vaga, parcerias com clínicas ou marcas.]</p>
 </div>
-</section>
-<section id="projeto">
-<div class="pagina" style="position: relative; width: 794px; height: 1123px; box-sizing: border-box; padding: 56px; background: #FBF1EE; font-family: 'Jost', sans-serif; color: #3B2420; display: flex; flex-direction: column; gap: 30px; overflow: hidden">
-  <div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase; color: #9A5650; font-weight: 500">
-    <span>Joyce Paiva</span>
-    <span>Portfólio · 06</span>
-  </div>
-  <div style="display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #6B5A5E">Cosmetologia</div><h1 style="margin: 0; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 44px; line-height: 1.05">Projeto de formulação</h1></div>
-  <div style="display: flex; gap: 32px; align-items: flex-start">
-    <div data-picture-slot style="width: 250px; height: 300px; flex-shrink: 0; box-sizing: border-box; border-radius: 12px; background: #F3E1DB; color: #7A4A44; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; text-align: center">Foto do produto ou da bancada</div>
-    <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0; flex: 1">
-      <div style="display: flex; flex-direction: column; gap: 3px; padding-bottom: 12px; border-bottom: 1px solid #E6D3CC"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Produto</div><div style="font-size: 16px">[Nome do cosmético desenvolvido]</div></div>
-      <div style="display: flex; flex-direction: column; gap: 3px; padding-bottom: 12px; border-bottom: 1px solid #E6D3CC"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Finalidade e público</div><div style="font-size: 16px">[Ex.: hidratação para pele seca, adultos]</div></div>
-      <div style="display: flex; flex-direction: column; gap: 3px; padding-bottom: 12px; border-bottom: 1px solid #E6D3CC"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Ativos principais</div><div style="font-size: 16px">[Ativo 1 · Ativo 2 · Ativo 3]</div></div>
-      <div style="display: flex; flex-direction: column; gap: 3px; padding-bottom: 12px; border-bottom: 1px solid #E6D3CC"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Ensaios realizados</div><div style="font-size: 16px">[Estabilidade, pH, sensorial, outros]</div></div>
-      <div style="display: flex; flex-direction: column; gap: 3px; padding-bottom: 12px; border-bottom: 1px solid #E6D3CC"><div style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #9A5650; font-weight: 500">Orientação</div><div style="font-size: 16px">[Professor(a) · disciplina ou TCC]</div></div>
-    </div>
-  </div>
-  <div style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; line-height: 1.35; color: #3B2420; padding-left: 20px; border-left: 2px solid #C9A9A0">“[Depoimento de uma cliente, professora ou supervisora de estágio, com autorização.]”<div style="font-family: 'Jost', sans-serif; font-style: normal; font-size: 13px; color: #6B5A5E; margin-top: 8px">[Nome] · [relação com você]</div></div>
-  <div style="margin-top: auto; padding: 32px 36px; border-radius: 16px; background: #3B2420; color: #FBF1EE; display: flex; flex-direction: column; gap: 18px">
-    <div style="font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 600; line-height: 1.1">Vamos conversar?</div>
-    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; font-size: 15px">
-      <div><span style="color: #E8C9C0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">E-mail</span><br>[seu@email.com]</div>
-      <div><span style="color: #E8C9C0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">WhatsApp</span><br>[(00) 00000-0000]</div>
-      <div><span style="color: #E8C9C0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Instagram</span><br>@joyce.paivah</div>
-      <div><span style="color: #E8C9C0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase">Cidade</span><br>Nova Iguaçu | RJ</div>
-    </div>
-  </div>
 </div>
-</section>
+<div class="facts"><div><h4>Instituição</h4><p class="serif">[Nome da faculdade]</p></div><div><h4>Curso</h4><p class="serif">Estética e Cosmética</p></div><div><h4>Semestre atual</h4><p class="serif">[0º semestre]</p></div><div><h4>Previsão de formatura</h4><p class="serif">[mês/ano]</p></div></div>
+<div class="bloco"><h4>Áreas de interesse</h4><div class="tags"><span class="tag">Cuidados faciais</span><span class="tag">Saúde da pele</span><span class="tag">Cosmetologia e formulação</span><span class="tag">Dermocosmética</span><span class="tag">Ativos e ingredientes</span><span class="tag">Rotina de skincare</span><span class="tag">Educação em autocuidado</span></div></div>
+<div class="quote">“Você não precisa de uma bancada cheia de produtos caros para ter uma pele bonita. Precisa da estratégia certa.”</div>
+</div></section>
+
+<section id="formacao"><div class="wrap">
+<p class="eyebrow">Trajetória acadêmica</p>
+<h2>Formação e cursos</h2>
+<div class="tl">
+<div><div class="ano">[ANO – ANO]</div><div class="cx"><h3>Graduação em Estética e Cosmética</h3><p class="mut">[Instituição de ensino] · [cidade/UF]</p><p>[Um parágrafo curto: foco do curso, estágio obrigatório, projeto integrador.]</p></div></div>
+<div><div class="ano">[ANO – ANO]</div><div class="cx"><h3>[Ensino médio ou curso técnico]</h3><p class="mut">[Instituição] · [cidade/UF]</p><p>[Se houver curso técnico em estética ou saúde, destaque aqui.]</p></div></div>
+</div>
+<div class="bloco"><h4>Disciplinas de destaque</h4><div class="tags"><span class="tag">Anatomia e fisiologia da pele</span><span class="tag">Cosmetologia</span><span class="tag">Dermatologia aplicada</span><span class="tag">Eletroterapia</span><span class="tag">Skincare e ativos</span><span class="tag">Biossegurança</span><span class="tag">Química dos cosméticos</span><span class="tag">[Outra]</span></div></div>
+<div class="bloco"><h4>Cursos complementares</h4><ul class="lista"><li><b>[Nome do curso]</b><span>[Instituição]</span><span>[00 h]</span><span>[ANO]</span></li><li><b>[Nome do curso]</b><span>[Instituição]</span><span>[00 h]</span><span>[ANO]</span></li><li><b>[Nome do curso]</b><span>[Instituição]</span><span>[00 h]</span><span>[ANO]</span></li><li><b>[Nome do curso]</b><span>[Instituição]</span><span>[00 h]</span><span>[ANO]</span></li></ul></div>
+<div class="bloco duas"><div><h4>Eventos e congressos</h4><p>[Nome do evento] · [ANO]<br>[Nome do evento] · [ANO]</p></div><div><h4>Idiomas</h4><p>Português · nativo<br>[Idioma] · [nível]</p></div></div>
+</div></section>
+
+<section id="procedimentos"><div class="wrap">
+<p class="eyebrow">O que já pratiquei</p>
+<h2>Procedimentos e habilidades</h2>
+<div class="grade"><article class="card"><h3>Avaliação e anamnese facial</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Avançado"><i class="on"></i><i class="on"></i><i class="on"></i><span>Avançado</span></p></article><article class="card"><h3>Limpeza de pele</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Avançado"><i class="on"></i><i class="on"></i><i class="on"></i><span>Avançado</span></p></article><article class="card"><h3>Peeling superficial</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Intermediário"><i class="on"></i><i class="on"></i><i class=""></i><span>Intermediário</span></p></article><article class="card"><h3>Hidratação e máscaras faciais</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Intermediário"><i class="on"></i><i class="on"></i><i class=""></i><span>Intermediário</span></p></article><article class="card"><h3>Eletroterapia facial</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Básico"><i class="on"></i><i class=""></i><i class=""></i><span>Básico</span></p></article><article class="card"><h3>Design de sobrancelhas</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Avançado"><i class="on"></i><i class="on"></i><i class="on"></i><span>Avançado</span></p></article><article class="card"><h3>Montagem de rotina skincare</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Intermediário"><i class="on"></i><i class="on"></i><i class=""></i><span>Intermediário</span></p></article><article class="card"><h3>Orientação de ativos e FPS</h3><p class="mut">[00] atendimentos supervisionados</p><p class="nivel" aria-label="Nível Intermediário"><i class="on"></i><i class="on"></i><i class=""></i><span>Intermediário</span></p></article></div>
+<div class="bloco"><h4>Competências</h4><div class="tags"><span class="tag">Leitura de rótulos e ingredientes</span><span class="tag">Biossegurança</span><span class="tag">Atendimento ao cliente</span><span class="tag">Rotina de skincare sem exageros</span><span class="tag">Organização da cabine</span><span class="tag">Comunicação e ética</span><span class="tag">[Outra]</span></div></div>
+<div class="bloco"><h4>Equipamentos e produtos que conheço</h4><div class="tags"><span class="tag">[Equipamento]</span><span class="tag">[Equipamento]</span><span class="tag">[Linha de produtos]</span><span class="tag">[Linha de produtos]</span></div></div>
+</div></section>
+
+<section id="caso"><div class="wrap">
+<p class="eyebrow">Caso 01 · [tipo de tratamento]</p>
+<h2>Caso de atendimento</h2>
+<div class="antes-depois">
+<figure style="margin:0"><div class="foto">Foto antes</div><figcaption class="mut">Antes · [data]</figcaption></figure>
+<figure style="margin:0"><div class="foto">Foto depois</div><figcaption class="mut">Depois · [data] · mesma luz e ângulo</figcaption></figure>
+</div>
+<div class="detalhes"><div><h4>Queixa principal</h4><p>[O que a cliente relatou, sem identificá-la.]</p></div><div><h4>Avaliação</h4><p>[Tipo de pele, condição observada, contraindicações descartadas.]</p></div><div><h4>Protocolo</h4><p>[Etapas, nº de sessões, intervalo entre elas.]</p></div><div><h4>Produtos e equipamentos</h4><p>[Linha, ativos principais e aparelhos usados.]</p></div><div><h4>Resultado</h4><p>[O que mudou e como foi medido ou observado.]</p></div><div><h4>Orientações de home care</h4><p>[Cuidados e produtos indicados para casa.]</p></div></div>
+<p class="aviso"><b>Antes de publicar:</b> use apenas imagens com termo de consentimento assinado pela cliente, sem rosto identificável quando possível, e sem prometer resultados.</p>
+</div></section>
+
+<section id="projeto"><div class="wrap">
+<p class="eyebrow">Cosmetologia</p>
+<h2>Projeto de formulação</h2>
+<div class="projeto"><div class="foto">Foto do produto ou da bancada</div><div class="specs"><div><h4>Produto</h4><p>[Nome do cosmético desenvolvido]</p></div><div><h4>Finalidade e público</h4><p>[Ex.: hidratação para pele seca, adultos]</p></div><div><h4>Ativos principais</h4><p>[Ativo 1 · Ativo 2 · Ativo 3]</p></div><div><h4>Ensaios realizados</h4><p>[Estabilidade, pH, sensorial, outros]</p></div><div><h4>Orientação</h4><p>[Professor(a) · disciplina ou TCC]</p></div></div></div>
+<blockquote>“[Depoimento de uma cliente, professora ou supervisora de estágio, com autorização.]”<cite>[Nome] · [relação com você]</cite></blockquote>
+</div></section>
+
+<section id="contato" style="border-top:0;padding-bottom:0"><div class="wrap">
+<div class="contato">
+<h2>Vamos conversar?</h2>
+<div class="cgrade">
+<div><h4>E-mail</h4><p>[seu@email.com]</p></div>
+<div><h4>WhatsApp</h4><p>[(00) 00000-0000]</p></div>
+<div><h4>Instagram</h4><a href="https://www.instagram.com/joyce.paivah">@joyce.paivah</a></div>
+<div><h4>Cidade</h4><p>Nova Iguaçu | RJ</p></div>
+</div>
+</div>
+</div></section>
 </main>
+<footer><p class="script" style="font-size:26px">por Joyce Paiva</p></footer>
 <script>
-// Em telas estreitas, reduz as páginas A4 para caberem na largura.
-function ajusta(){var z=Math.min(1,window.innerWidth/794);document.querySelectorAll('section').forEach(function(s){s.style.zoom=z;});}
-addEventListener('resize',ajusta);ajusta();
+var b=document.getElementById('menu'),n=document.getElementById('nav');
+b.addEventListener('click',function(){var o=n.classList.toggle('aberto');b.setAttribute('aria-expanded',o);});
+n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('aberto');b.setAttribute('aria-expanded',false);}});
 </script>
 </body>
 </html>
